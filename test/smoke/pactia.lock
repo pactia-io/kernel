@@ -1,0 +1,6 @@
+lockVersion = 1
+
+[[package]]
+name = "@pactia/kernel"
+version = "1.2.1"
+digest = "sha256:b1f455e07b197c7c24e3c0f03fd717603b6d77c76e63f690bd2fc46a747c973a"

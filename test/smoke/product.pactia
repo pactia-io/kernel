@@ -1,0 +1,96 @@
+pactia 1.0
+
+import @pactia/kernel;
+
+// Smoke test for the kernel in this checkout: CI builds it on every pull
+// request. Touch each kind of definition at least once, so a tag that stops
+// compiling, or a field that stops lowering, fails here before release.
+
+product KernelSmoke {
+  > Compiles against the kernel in this repository, never a published version.
+
+  @topology {
+    > Backend monolith.
+  }
+  @guide {
+    > Every rule here is checked by CI.
+  }
+  @stack {
+    > TypeScript on Node.
+  }
+  @tenancy { mode: "single" }
+  @actor Customer {
+    > Places orders.
+  }
+  @config retries {
+    > Three attempts.
+  }
+  @rule {
+    > Orders are never deleted.
+  }
+  @must {
+    > Every write is audited.
+  }
+
+  @surface web {
+    > Browser client.
+  }
+  @screen checkout {
+    > One page.
+  }
+  @command smoke {
+    > Runs the smoke test.
+  }
+
+  module orders {
+    @deploy {
+      @environment production { replicas: "2", region: "eu-west-1" }
+    }
+    @gate { scenarios: "all", coverage: "80" }
+    @event OrderPlaced { payload: Order }
+    @integration payments {
+      > Card processor.
+    }
+
+    model orders_model {
+      @enum OrderStatus { values: [pending, paid, shipped] }
+
+      @entity Order {
+        @@pk @@uuid
+        id: uuid,
+        @@email @@pii
+        customer_email: string,
+        @@min(1)
+        quantity: int,
+        @@nullable
+        note: string,
+        status: OrderStatus,
+      }
+
+      @states OrderStatus {
+        > pending to paid to shipped.
+      }
+    }
+
+    service OrderService {
+      @auth { roles: [Operator] }
+      @error OutOfStock {
+        > The SKU has no stock.
+      }
+
+      @@input Order
+      @@output Order
+      #idempotent
+      @api create_order {
+        method: POST,
+        path: "/api/v1/orders",
+        summary: "Place an order",
+        > Rejects a quantity below one.
+      }
+
+      @test create_rejects_zero_quantity {
+        > Quantity 0 returns 422.
+      }
+    }
+  }
+}
