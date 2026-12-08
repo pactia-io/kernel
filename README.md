@@ -37,7 +37,7 @@ The test for kernel inclusion: does every paradigm need this, is it declarative,
 ```text
 kernel/
   README.md
-  pactia.toml                  # @pactia/kernel v1.0.0
+  pactia.toml                  # @pactia/kernel v1.2.0
   index.pactia                 # all kernel exports
 ```
 
@@ -45,7 +45,7 @@ Former kernel slices (`kernel-data`, `kernel-ops`, `kernel-quality`, `kernel-gov
 
 ---
 
-## Kernel symbol reference (v1.1.0 — 42 symbols: 28 @ tags + 14 @@ modifiers)
+## Kernel symbol reference (v1.2.0 — 50 symbols: 35 @ tags + 14 @@ modifiers + 1 # macro)
 
 ### Meta — inline tag & modifier constructors
 
@@ -84,7 +84,9 @@ Former kernel slices (`kernel-data`, `kernel-ops`, `kernel-quality`, `kernel-gov
 
 | Symbol | Purpose |
 |---|---|
-| `@api` | A callable operation — protocol-agnostic, binds to any surface |
+| `@api` | A callable operation — protocol-agnostic, binds to any surface. `method`, `path`, `summary` optional |
+| `@public` | Reachable without authentication — the opposite of `@auth` |
+| `#idempotent` | Macro: replaying a request has the same effect as sending it once |
 | `@auth` | Who may call this operation |
 | `@throws` | Declared error outcomes for this operation |
 | `@emit` | Event(s) produced by this operation |
@@ -128,6 +130,17 @@ Former kernel slices (`kernel-data`, `kernel-ops`, `kernel-quality`, `kernel-gov
 | Symbol | Purpose |
 |---|---|
 | `@topology` | Product shape: backend, client, hybrid, and sub-shapes |
+| `@stack` | Technology profile — usually filled by a stack macro such as `#rust-stack` |
+| `@tenancy` | How customer data is partitioned (`mode`) |
+
+### Security & delivery — `module`-scoped
+
+| Symbol | Purpose |
+|---|---|
+| `@security` | Security posture and obligations for a module or service |
+| `@deploy` | A deployable unit; holds `@environment` and `@gate` |
+| `@environment` | A named runtime environment (`replicas`, `region`) |
+| `@gate` | A promotion gate (`scenarios`, `coverage`) |
 
 ### Testing
 
