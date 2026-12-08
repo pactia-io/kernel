@@ -1,0 +1,6 @@
+[package]
+name = "kernel-smoke"
+version = "0.0.0"
+
+[dependencies]
+"@pactia/kernel" = { path = "../.." }

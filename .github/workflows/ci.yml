@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: kernel compiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # test/smoke depends on this checkout ({ path = "../.." }), not on a published tag,
+      # so a tag that stops compiling or a field that stops lowering fails before release.
+      - uses: pactia-lang/pactia@v0.7.2
+        with:
+          version: v0.7.2
+          workspace: test/smoke
+          render-targets: ""
+
+      - name: Enum values survive lowering
+        run: |
+          # Kernel 1.2.0 lowered @enum values as a column; 1.2.1 fixed it. Keep it fixed.
+          pactia build -C test/smoke -o out
+          grep -A4 'name: OrderStatus' test/smoke/out/input/modules/orders/orders.model.yaml | grep -qx '        - shipped' \
+            || { echo "::error::@enum OrderStatus lost its values"; exit 1; }
