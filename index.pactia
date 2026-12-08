@@ -186,8 +186,9 @@ export def @@max in field {
 export def @api in service {
   > A callable operation. Protocol-agnostic — not HTTP-specific,
   > not REST-specific. Binds to any surface.
-  method,
-  path,
+  > At altitude 1, method and path may be omitted; prose carries the intent.
+  method: "",
+  path: "",
   summary: "",
 }
 
@@ -254,4 +255,45 @@ export def @flag in product {
 
 export def @arg in product {
   > A positional CLI argument mapped to an @@input field.
+}
+
+// ─── Product shape ──────────────────────────────────────────────────
+
+export def @stack in product {
+  > The technology profile the product is built on — language, framework,
+  > runtime, persistence. Usually filled by a stack package macro such as #rust-stack.
+}
+
+export def @tenancy in product {
+  > How customer data is partitioned — single, pooled, or isolated per tenant.
+  mode: "",
+}
+
+export def @public in service {
+  > The service is reachable without authentication. Mutually exclusive with @auth.
+}
+
+// ─── Delivery ───────────────────────────────────────────────────────
+
+export def @deploy in module {
+  > A deployable unit of the module. Holds @environment and @gate blocks.
+}
+
+export def @environment in module {
+  > A named runtime environment for a @deploy — staging, production.
+  replicas: "",
+  region: "",
+}
+
+export def @gate in module {
+  > A promotion gate an environment must pass before release.
+  scenarios: "",
+  coverage: "",
+}
+
+// ─── Macros ─────────────────────────────────────────────────────────
+
+export def #idempotent in service {
+  > Repeating the same request has the same effect as sending it once.
+  > Mutations accept an idempotency key and return the original result on replay.
 }

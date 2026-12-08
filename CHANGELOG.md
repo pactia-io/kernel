@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 — 2026-12-08
+
+### Changed
+- **`@api` fields are all optional.** `method` and `path` now default to empty, as the spec allows at altitude 1: an `@api` may carry prose only and add the route later.
+
+### Added
+- **`@security`** (module, service): security posture and obligations.
+- **`@stack`** (product): technology profile. Stack packages such as `@pactia/rust-stack` fill it through their product macro; without it, `#rust-stack` failed with `Unknown tag '@stack'`.
+- **`@tenancy`** (product): data partitioning, optional `mode`.
+- **`@public`** (service): reachable without authentication.
+- **`@deploy`, `@environment`, `@gate`** (module): delivery units, environments and promotion gates used by the examples.
+- **`#idempotent`** (service): first kernel macro; replay-safe mutations.
+
 ## 1.1.0 — 2026-06-30
 
 ### Added
