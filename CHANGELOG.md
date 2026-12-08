@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-08
+
+### Fixed
+- **`@enum` declares `values` again.** Without it, a model's `values: [A, B]` lowered as an entity column named `values` of type `A,B`, and the enum had no values in the IR. It worked only when another imported package declared the field.
+
 ## 1.2.0 — 2026-12-08
 
 ### Changed
